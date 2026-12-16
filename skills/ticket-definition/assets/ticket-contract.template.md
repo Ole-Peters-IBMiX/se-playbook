@@ -18,7 +18,7 @@
 - **Forbidden actors & entity states:** `<e.g. non-owners -> 403/404; classic/archived items -> 409>`
 - **Input / rate / resource bounds:** `<max bytes, count, timeout>`
 - **Concurrency & multi-instance semantics:** `<idempotency / DB constraint / multi-replica note>`
-- **Affected downstream consumers:** `<list readers/writers or N/A>`
+- **Affected downstream consumers:** `<list readers/writers or N/A — reason>`
 
 ## 4. Acceptance Criteria (Observable on Running System)
 - **AC-1 (Happy path):** Given `<context>`, when `<action>`, then `<observable result>`.

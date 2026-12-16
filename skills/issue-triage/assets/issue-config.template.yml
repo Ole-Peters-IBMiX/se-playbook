@@ -1,0 +1,10 @@
+# Copy to `.github/ISSUE_TEMPLATE/config.yml` in target repositories.
+# Blocks unstructured blank issues and routes security findings away from public trackers.
+blank_issues_enabled: false
+contact_links:
+  - name: "Security Vulnerability (DO NOT open a public issue)"
+    url: "<https://security-advisory-or-private-reporting-url>"
+    about: "Report exploitable bugs or leaked credentials privately (see skills/issue-triage & skills/secrets-handling)."
+  - name: "Quick Question or Throwaway Prototype Discussion"
+    url: "<https://team-discussions-or-chat-url>"
+    about: "Discuss open ideas first; once work enters lean or full delivery, open a structured ticket below."

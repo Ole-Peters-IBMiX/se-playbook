@@ -30,6 +30,10 @@ metadata:
    - Several symptoms sharing one root cause -> **one** canonical issue with
      cross-links from duplicates.
 4. **Author Cleanly Using Exact Repo Templates.**
+   - Bootstrap repositories without issue templates by copying
+     [assets/issue-config.template.yml](assets/issue-config.template.yml)
+     (`blank_issues_enabled: false` + private security link) alongside the
+     type templates in `skills/ticket-definition`.
    - Follow the repository's issue template field names and order verbatim.
    - Title: `<area>: <observable symptom>` (searchable, symptom-shaped).
    - Body: plain-language **Expected vs. Actual** for outsiders + runnable

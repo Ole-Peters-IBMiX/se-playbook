@@ -11,10 +11,17 @@ metadata:
 # Ticket Definition (The Work Contract)
 
 For humans and AI agents alike, **the ticket is a binding work contract**.
-Implementation may never start on a half-defined ticket; incomplete tickets
-return to `skills/requirements-engineering`. Use
-[assets/ticket-contract.template.md](assets/ticket-contract.template.md) so
-even smaller execution models have zero room for guesswork.
+Implementation (`lean` or `full` track) may never start on a half-defined
+ticket; incomplete tickets return to `skills/requirements-engineering`.
+
+Pick the matching template so smaller execution models have zero room for
+guesswork (also ready to copy directly into `.github/ISSUE_TEMPLATE/`):
+- **Universal contract:** [assets/ticket-contract.template.md](assets/ticket-contract.template.md)
+- **Lean 1-page contract (Requirements + Design + Ticket):** [assets/lean-contract.template.md](assets/lean-contract.template.md)
+- **Feature issue:** [assets/feature.issue-template.md](assets/feature.issue-template.md)
+- **Bug issue:** [assets/bug.issue-template.md](assets/bug.issue-template.md)
+- **Task / Decision issue:** [assets/task-decision.issue-template.md](assets/task-decision.issue-template.md)
+- **Epic issue:** [assets/epic.issue-template.md](assets/epic.issue-template.md)
 
 ## Ordered Checklist
 

@@ -11,7 +11,9 @@ metadata:
 # MR / PR Delivery
 
 Use [assets/mr-description-and-ledger.template.md](assets/mr-description-and-ledger.template.md)
-for the MR body and the converged pre-review ledger comment.
+for the MR body and the converged pre-review ledger comment, or drop
+[assets/pull-request.template.md](assets/pull-request.template.md) directly
+into `.github/PULL_REQUEST_TEMPLATE.md` in target repositories.
 
 ## Ordered Checklist
 

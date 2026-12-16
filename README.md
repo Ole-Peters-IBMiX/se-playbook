@@ -61,12 +61,16 @@ lifecycle.
 
 1. **Full playbook:** Clone alongside your repo and point your agent/harness at
    `AGENTS.md` (or copy/symlink `skills/*` into `.agents/skills/`).
-2. **Validate this playbook before pushing:**
+2. **Bootstrap `.github/` templates in a target repository (optional):**
+   - Copy `skills/ticket-definition/assets/*.issue-template.md` + `skills/issue-triage/assets/issue-config.template.yml` into `.github/ISSUE_TEMPLATE/`.
+   - Copy `skills/mr-delivery/assets/pull-request.template.md` to `.github/PULL_REQUEST_TEMPLATE.md`.
+   - For lightweight `lean`-track work, use `skills/ticket-definition/assets/lean-contract.template.md`.
+3. **Validate this playbook before pushing:**
    ```bash
    node scripts/lint-repo.mjs
    node scripts/verify-checklist.mjs --selftest
    ```
-3. **Validate a filled stage receipt during agent execution:**
+4. **Validate a filled stage receipt during agent execution:**
    ```bash
    node scripts/verify-checklist.mjs path/to/receipt.md --repo path/to/project
    ```
