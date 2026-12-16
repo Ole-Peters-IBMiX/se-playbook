@@ -1,0 +1,146 @@
+# playbook.yaml — machine-readable lifecycle, tier & trigger map
+# Agents and harnesses use this to route tasks and select appropriate model tiers.
+version: 3
+standard: agentskills.io
+cycle:
+  - requirements
+  - ticket
+  - branch
+  - design
+  - plan
+  - tdd
+  - refactor
+  - review
+  - debug
+  - qa
+  - merge
+  - verify
+  - deploy
+  - operate
+skills:
+  - name: se-cycle
+    stage: master
+    tier: any
+    receipt: skills/se-cycle/assets/stage-gate-tracker.template.md
+    triggers: ["any code change", "feature", "bugfix", "refactor", "engineering task"]
+  - name: requirements-engineering
+    stage: requirements
+    tier: reasoning
+    receipt: skills/requirements-engineering/assets/requirements-spec.template.md
+    triggers: ["new idea", "vague request", "stakeholder workshop", "gap analysis", "not yet a ticket"]
+  - name: spike
+    stage: requirements
+    tier: any
+    triggers: ["feasibility", "does it work", "compare approaches", "spike"]
+  - name: ticket-definition
+    stage: ticket
+    tier: reasoning
+    receipt: skills/ticket-definition/assets/ticket-contract.template.md
+    triggers: ["create ticket", "write work contract", "start work item", "check DoR"]
+  - name: issue-triage
+    stage: ticket
+    tier: economy
+    triggers: ["file bug", "triage issues", "incoming bug report"]
+  - name: git-branching
+    stage: branch
+    tier: economy
+    triggers: ["branch", "commit", "merge", "rebase", "diff purity"]
+  - name: system-design
+    stage: design
+    tier: reasoning
+    receipt: skills/system-design/assets/design-record.template.md
+    triggers: ["design feature", "architecture", "data model", "new module", "boundary design", "keep it simple"]
+  - name: writing-plans
+    stage: plan
+    tier: reasoning
+    receipt: skills/writing-plans/assets/implementation-plan.template.md
+    triggers: ["multi-file", "multi-step", "needs a plan", "break into tasks"]
+  - name: test-driven-development
+    stage: tdd
+    tier: any
+    receipt: skills/test-driven-development/assets/tdd-verification.template.md
+    triggers: ["implement", "fix", "behavior change", "TDD"]
+  - name: secure-coding
+    stage: tdd
+    tier: any
+    receipt: skills/secure-coding/assets/security-self-check.template.md
+    triggers: ["auth", "permissions", "input handling", "API endpoint", "upload", "SQL", "file path", "outbound HTTP", "agent tool", "security"]
+  - name: refactoring
+    stage: refactor
+    tier: economy
+    triggers: ["lint findings", "cleanup", "coverage", "rename"]
+  - name: complexity-reduction
+    stage: refactor
+    tier: reasoning
+    triggers: ["messy repo", "simplify existing code", "make it deployable", "hard to understand"]
+  - name: systematic-debugging
+    stage: debug
+    tier: reasoning
+    triggers: ["unexpected failure", "regression", "flaky", "broken build"]
+  - name: code-review
+    stage: review
+    tier: reasoning
+    receipt: skills/code-review/assets/review-verdict.template.md
+    triggers: ["before merge", "MR opened", "review", "re-review"]
+  - name: adversarial-review
+    stage: review
+    tier: reasoning
+    receipt: skills/adversarial-review/assets/adversarial-receipt.template.md
+    triggers: ["input route", "upload", "webhook", "lock or queue or timer", "outbound call", "SSRF", "path traversal", "agent harness", "security-relevant", "pentest"]
+  - name: qa-acceptance
+    stage: qa
+    tier: any
+    receipt: skills/qa-acceptance/assets/qa-verdict.template.md
+    triggers: ["acceptance testing", "verify on staging", "QA", "before release"]
+  - name: mr-delivery
+    stage: merge
+    tier: economy
+    receipt: skills/mr-delivery/assets/mr-description-and-ledger.template.md
+    triggers: ["open MR", "open PR", "review ledger", "respond to review"]
+  - name: ci-gates
+    stage: verify
+    tier: economy
+    triggers: ["pipeline", "build fails", "flaky test", "merge check", "green build"]
+  - name: security-hardening
+    stage: verify
+    tier: economy
+    triggers: ["CVE", "scan findings", "SAST", "container vulnerabilities", "compliance"]
+  - name: secrets-handling
+    stage: verify
+    tier: any
+    triggers: ["secret in repo", "credential in code", "leaked token", "secret rotation"]
+  - name: release-flow
+    stage: verify
+    tier: economy
+    triggers: ["release", "promotion", "tag", "hotfix"]
+  - name: deck-authoring
+    stage: verify
+    tier: economy
+    triggers: ["make a deck", "presentation", "slides", "present findings"]
+  - name: db-migration
+    stage: deploy
+    tier: reasoning
+    receipt: skills/db-migration/assets/migration-plan.template.md
+    triggers: ["schema change", "migration", "ALTER TABLE", "backfill"]
+  - name: deployment
+    stage: deploy
+    tier: economy
+    triggers: ["deploy", "environment", "rollout"]
+  - name: incident-response
+    stage: operate
+    tier: any
+    receipt: skills/incident-response/assets/postmortem.template.md
+    triggers: ["incident", "outage", "postmortem", "alert", "monitoring"]
+gates:
+  ticket-required: true
+  branch-required: true
+  simplicity-design-before-plan: true
+  test-first: true
+  preventive-secure-coding: true
+  independent-review: true
+  adversarial-review-on-boundaries: true
+  second-review-critical: true
+  defect-class-sweep: true
+  verify-before-done: true
+  evidence-not-claims: true
+  max-retry-before-escalate: 2

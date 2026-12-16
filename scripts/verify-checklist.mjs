@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+// Deterministic verifier for filled-out stage receipts, contracts, and checklists.
+// Prevents agents (especially small/economy models) from advancing gates with
+// unfilled `<...>` placeholders, unchecked `- [ ]` items, `TBD`/`TODO`,
+// unresolved `NOT-RUN`, or non-existent cited file paths.
+//
+// Usage:
+//   node scripts/verify-checklist.mjs <filled-artifact.md> [--repo <project-root>]
+//   node scripts/verify-checklist.mjs --selftest
+import { readFileSync, existsSync } from 'node:fs'
+import { resolve, join } from 'node:path'
+
+export function verifyArtifactText(text, repoRoot = null) {
+  const issues = []
+  const lines = text.split('\n')
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    const ln = i + 1
+
+    if (/^\s*-\s*\[\s\]\s+/.test(line)) {
+      issues.push(`line ${ln}: unchecked checklist item: ${line.trim()}`)
+    }
+    for (const ph of line.matchAll(/<[^>\n]{2,80}>/g)) {
+      // Allow HTML <br> or comparison operators with spaces
+      if (/^<(?:br\s*\/?|details|\/details|summary|\/summary)>$/i.test(ph[0])) continue
+      issues.push(`line ${ln}: unfilled template placeholder '${ph[0]}'`)
+    }
+    if (/\b(TODO|TBD|FIXME)\b/.test(line)) {
+      issues.push(`line ${ln}: unresolved marker (TODO/TBD/FIXME)`)
+    }
+    if (/\bNOT-RUN\b/.test(line) && !/zero\s+NOT-RUN|vs\s+NOT-RUN/i.test(line)) {
+      issues.push(`line ${ln}: unresolved NOT-RUN check`)
+    }
+    if (/\bN\/?A\b/.test(line) && !/N\/?A\s*(?:—|--|-|:)\s*\S+/.test(line)) {
+      issues.push(`line ${ln}: bare N/A without explicit justification ('N/A — <reason>')`)
+    }
+
+    if (repoRoot) {
+      for (const ref of line.matchAll(/(?:^|[\s`'(])([A-Za-z0-9_./-]+\.[A-Za-z0-9]+):(\d+)\b/g)) {
+        const relPath = ref[1]
+        const lineNo = Number(ref[2])
+        const full = join(repoRoot, relPath)
+        if (!existsSync(full)) {
+          issues.push(`line ${ln}: cited file '${relPath}' does not exist under ${repoRoot}`)
+        } else {
+          const total = readFileSync(full, 'utf8').split('\n').length
+          if (lineNo < 1 || lineNo > total) {
+            issues.push(`line ${ln}: cited line ${relPath}:${lineNo} out of range (1..${total})`)
+          }
+        }
+      }
+    }
+  }
+  return issues
+}
+
+function runSelftest() {
+  const root = new URL('..', import.meta.url).pathname.replace(/\/$/, '')
+  // 1) Raw template MUST fail (proving the negative probe catches unfilled templates)
+  const rawTemplate = readFileSync(
+    join(root, 'skills/secure-coding/assets/security-self-check.template.md'),
+    'utf8',
+  )
+  const badIssues = verifyArtifactText(rawTemplate)
+  if (badIssues.length === 0) {
+    console.error('verify-checklist selftest FAILED: raw template unexpectedly passed')
+    process.exit(1)
+  }
+
+  // 2) Properly completed receipt citing a real file:line MUST pass (positive control)
+  const validSample = [
+    '# Security Self-Check Receipt — #101',
+    '- [x] Guard Order enforced at `scripts/lint-repo.mjs:1` | Test: `tests/auth.test.ts::denies_unauth`',
+    '- [x] Sinks: N/A — pure in-memory calculation with zero external sinks',
+  ].join('\n')
+  const goodIssues = verifyArtifactText(validSample, root)
+  if (goodIssues.length > 0) {
+    console.error('verify-checklist selftest FAILED on valid sample:\n  ' + goodIssues.join('\n  '))
+    process.exit(1)
+  }
+
+  // 3) Hallucinated file:line MUST fail when --repo is provided
+  const fakeFileSample = '- [x] Enforced at `src/does-not-exist.ts:99`'
+  const fakeIssues = verifyArtifactText(fakeFileSample, root)
+  if (fakeIssues.length === 0) {
+    console.error('verify-checklist selftest FAILED: missing cited file was not caught')
+    process.exit(1)
+  }
+
+  console.log('verify-checklist selftest OK (control passed, unfilled & hallucinated receipts caught)')
+}
+
+const args = process.argv.slice(2)
+if (args.includes('--selftest')) {
+  runSelftest()
+  process.exit(0)
+}
+
+if (!args.length) {
+  console.error('Usage: node scripts/verify-checklist.mjs <artifact.md> [--repo <dir>] | --selftest')
+  process.exit(2)
+}
+
+const targetFile = resolve(args[0])
+const repoIdx = args.indexOf('--repo')
+const repoDir = repoIdx !== -1 && args[repoIdx + 1] ? resolve(args[repoIdx + 1]) : null
+
+if (!existsSync(targetFile)) {
+  console.error(`verify-checklist FAILED: file not found: ${targetFile}`)
+  process.exit(1)
+}
+
+const problems = verifyArtifactText(readFileSync(targetFile, 'utf8'), repoDir)
+if (problems.length) {
+  console.error(`verify-checklist FAILED (${problems.length} issue(s)):\n  ` + problems.join('\n  '))
+  process.exit(1)
+}
+console.log(`verify-checklist OK: ${targetFile}`)

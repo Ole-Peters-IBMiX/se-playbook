@@ -1,0 +1,19 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# agent scratch — never commit working debris
+.scratch/
+.tmp/
+*.log
+
+# anything secret-shaped must never enter this repo (belt; CI is braces)
+.env
+.env.*
+*.pem
+*.key
+secrets/
