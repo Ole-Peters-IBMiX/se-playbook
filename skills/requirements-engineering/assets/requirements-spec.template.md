@@ -1,8 +1,10 @@
 # Requirements Specification — <Feature / Initiative Name>
 
-## 1. Source & Problem Statement
+## 1. Source, Horizon & Problem Statement
 - **Origin (quote + link):** `<exact quote and source ref>`
 - **Core problem & desired outcome (why):** `<1–3 sentences, solution-free>`
+- **Calibrated rigour track:** `<prototype | lean | full — 1-line justification>`
+- **Assumed reversible defaults:** `<autonomous implementation defaults the owner may override>`
 
 ## 2. Ubiquitous Glossary
 | Term | Exact Definition | Code / Schema Mapping (`file:line` or `new`) |
@@ -24,7 +26,7 @@
 - **Bounds & pagination:** `<max payload, max items, empty-state behavior>`
 - **Concurrency & idempotency:** `<duplicate request / parallel edit behavior>`
 - **UI / UX states (if applicable):** `<loading, empty, validation, forbidden, error>`
-- **Downstream consumers affected:** `<list every reader/writer path or N/A>`
+- **Downstream consumers affected:** `<list every reader/writer path or N/A — reason>`
 - **Abuse & failure cases (observable outcomes):**
   1. Unauthorized / cross-object caller -> `<status + zero side effects>`
   2. Over-limit or malformed input -> `<status before heavy work>`

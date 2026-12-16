@@ -19,10 +19,14 @@ whenever eliciting from stakeholders or expanding an underspecified feature.
 
 ## Ordered Checklist
 
-1. **Separate Problem from Proposed Solution (Anti-XY Check).**
+1. **Calibrate Horizon & Separate Problem from Solution (Anti-XY + Right-Sizing).**
    - Quote the exact user/epic source (never paraphrase from memory).
    - State the underlying operational problem and desired outcome *separately*
      from any UI widget or technical mechanism the requester suggested.
+   - Determine the intended **Rigour Track** (`prototype` clickdummy/PoC vs.
+     `lean` bounded tool/feature vs. `full` shared-state production system —
+     see `skills/se-cycle`) so a request for a quick calculator never triggers
+     spaceship infrastructure.
 2. **Establish a Ubiquitous Glossary.**
    - List every domain noun and status word in the request (`event`, `active`,
      `archived`, `classic`, `owner`, `recipient`). Give each **one exact
@@ -32,9 +36,10 @@ whenever eliciting from stakeholders or expanding an underspecified feature.
    - Inspect existing routes, models, configs, permissions, flags, and tests
      (`file:line`). Classify every part as: *missing*, *partial*, *wired
      differently than assumed*, or *already working but undocumented*.
-4. **Elicit Tacit Knowledge (The 5 Shadow Questions).**
-   Humans describe happy paths and omit "obvious" domain taboos. Explicitly
-   resolve (from docs/code or by asking the stakeholder):
+4. **Elicit Tacit Knowledge (The 5 Shadow Questions — High-Signal Only).**
+   Humans describe happy paths and omit "obvious" domain taboos. Resolve from
+   code/docs first; ask the human **only** where answers fork scope, security,
+   or architecture:
    1. **Exclusion & State Matrix:** *Which roles/tenants must NOT see, receive,
       or trigger this — and in which entity states (e.g. archived/classic/locked)
       is the action forbidden even for authorized users?*
@@ -46,11 +51,13 @@ whenever eliciting from stakeholders or expanding an underspecified feature.
       truly requires action vs. gets spammed, and how is deduplication handled?*
    5. **Consumer Blast Radius:** *Which existing screens, APIs, jobs, or
       reports read or write the same entities?*
-5. **Expand the 10 Implicit Completeness Dimensions.**
-   Walk the matrix in [references/elicitation-and-implicit-scope.md](references/elicitation-and-implicit-scope.md)
+5. **Expand the 10 Implicit Completeness Dimensions (Proportional to Track).**
+   For `lean` and `full` work, walk the matrix in
+   [references/elicitation-and-implicit-scope.md](references/elicitation-and-implicit-scope.md)
    so unstated necessities (empty/loading/error UI states, pagination/limits,
    idempotency, audit/monitoring, migration/rollout) become explicit deliverables
-   or explicit `Out of Scope` lines.
+   or explicit `Out of Scope` lines. For `prototype`, record everything beyond
+   the core demo loop under `Out of Scope (prototype)`.
 6. **Specify Abuse Cases Alongside Happy Paths.**
    For every input or shared-state requirement, state observable behavior for:
    unauthorized caller, cross-tenant/object ID, forbidden entity state,
@@ -62,12 +69,18 @@ whenever eliciting from stakeholders or expanding an underspecified feature.
 
 ## Do's & Don'ts
 
-- **DO** stop and ask sharp, bounded multiple-choice questions when business
-  rules conflict or tacit exclusions are unclear.
-- **DO** record every stakeholder answer as a permanent repo/ticket artifact
-  (decisions in chat alone do not exist).
-- **DON'T** silently invent business policy, role rules, or retention limits
-  to "be helpful".
+- **DO** decide reversible implementation details (folder layout, UI polish,
+  local library idioms) autonomously and list them briefly as *Assumed Defaults*.
+- **DO** batch at most 3–4 sharp, architecture- or scope-forking questions at
+  once, pairing every question with a recommended default.
+- **DO** handle **Level-3 Upstream Backports** cleanly: if later design, TDD,
+  or QA proves a requirement contradictory or `>=2x` costlier than expected,
+  update this spec with concrete Option A (lean) vs. Option B (full) trade-offs
+  for owner sign-off before coding resumes.
+- **DON'T** ask trivial, rubber-duck, or performative questions just to look
+  thorough or make the user micromanage obvious engineering defaults.
+- **DON'T** silently invent business policy, role exclusions, or retention
+  limits to "be helpful".
 - **DON'T** write adjectives (*"fast", "intuitive", "secure", "robust"*) as
   requirements — convert every adjective into a measurable threshold or
   observable behavior.

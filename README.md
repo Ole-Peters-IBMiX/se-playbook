@@ -35,17 +35,26 @@ lifecycle.
 
 ## Ground rules
 
-1. **A skill is law, not advice.** Hard gates (red test first, fixed guard
-   order, independent review, running-system QA) are non-negotiable.
-2. **Simplicity & security by construction.** Model data/states and trust
+1. **Right-sized rigour, universal safety floor.** Phase 0 in `skills/se-cycle`
+   calibrates every request into `prototype` (clickdummy/PoC), `lean` (bounded
+   feature/tool), or `full` (critical/shared-state production) — never building
+   a spaceship for a sketch, while keeping secrets/sink safety non-negotiable
+   everywhere and blocking raw prototype promotion without full gates.
+2. **High-signal consulting & upstream backporting.** Agents decide reversible
+   defaults autonomously, ask only architecture- or scope-forking questions,
+   drive implementation end-to-end between alignment and delivery, and backport
+   downstream design or requirement clashes cleanly back to `system-design` or
+   `requirements-engineering`.
+3. **Simplicity & security by construction.** Model data/states and trust
    boundaries upfront (`system-design` + `secure-coding`) instead of cleaning
    up sprawling code or exploits after the fact.
-3. **Proof-carrying artifacts over claims.** Every stage produces a concrete
-   receipt verifiable by `node scripts/verify-checklist.mjs`.
-4. **Brain vs. muscle tiering.** Route elicitation, design, contracts, and
+4. **Proof-carrying artifacts over claims.** Hard gates (red test first, fixed
+   guard order, independent review, running-system QA) produce concrete receipts
+   verifiable by `node scripts/verify-checklist.mjs`.
+5. **Brain vs. muscle tiering.** Route elicitation, design, contracts, and
    adversarial review to `reasoning` models; route bounded searches, fetches,
    test runs, and well-specified task execution to fast `economy` models.
-5. **Product-neutral & secret-free.** Placeholders like `<repo-url>` only —
+6. **Product-neutral & secret-free.** Placeholders like `<repo-url>` only —
    never hostnames, project names, personal data, or credentials.
 
 ## Usage & validation

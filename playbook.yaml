@@ -1,7 +1,11 @@
 # playbook.yaml — machine-readable lifecycle, tier & trigger map
 # Agents and harnesses use this to route tasks and select appropriate model tiers.
-version: 3
+version: 4
 standard: agentskills.io
+tracks:
+  prototype: "Disposable clickdummy, UX mock, or feasibility PoC — fast feedback + universal safety floor; promotion gate required before production"
+  lean: "Bounded feature, standalone tool, or focused bugfix — compact combined contract + TDD + secure-coding + single independent review + live QA"
+  full: "Shared-state, multi-tenant, regulated, schema-changing, or critical production work — full 11-stage pipeline + adversarial review + class sweep"
 cycle:
   - requirements
   - ticket
@@ -22,7 +26,7 @@ skills:
     stage: master
     tier: any
     receipt: skills/se-cycle/assets/stage-gate-tracker.template.md
-    triggers: ["any code change", "feature", "bugfix", "refactor", "engineering task"]
+    triggers: ["any code change", "feature", "bugfix", "refactor", "build from scratch", "prototype", "end-to-end engineering task"]
   - name: requirements-engineering
     stage: requirements
     tier: reasoning
@@ -132,6 +136,8 @@ skills:
     receipt: skills/incident-response/assets/postmortem.template.md
     triggers: ["incident", "outage", "postmortem", "alert", "monitoring"]
 gates:
+  horizon-calibration-required: true
+  prototype-promotion-gate: true
   ticket-required: true
   branch-required: true
   simplicity-design-before-plan: true
@@ -141,6 +147,7 @@ gates:
   adversarial-review-on-boundaries: true
   second-review-critical: true
   defect-class-sweep: true
+  upstream-backport-on-concept-clash: true
   verify-before-done: true
   evidence-not-claims: true
   max-retry-before-escalate: 2
