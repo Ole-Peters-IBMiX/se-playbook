@@ -30,7 +30,10 @@ function check() {
 
   const body = entry.slice(metadata[0].length).trim();
   if (!body) throw new Error('SKILL.md needs a body');
-  if (!body.includes('](references/risk.md)')) throw new Error('SKILL.md is missing the risk notes link');
+  const prose = body.replace(/<!--[\s\S]*?(?:-->|$)/gu, '');
+  if (!/\[[^\]\n]+\]\(references\/risk\.md\)/u.test(prose)) {
+    throw new Error('SKILL.md is missing the risk notes link');
+  }
   if (!read('references/risk.md').trim()) throw new Error('references/risk.md is empty');
 
   const words = entry.trim().split(/\s+/u).length;
