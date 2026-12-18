@@ -4,6 +4,8 @@
 
 Built to the open [Agent Skills (`agentskills.io`)](https://agentskills.io) standard, `se-playbook` turns senior engineering judgment into **25 self-contained, checklisted skills** with deterministic exit gates and verifiable receipts.
 
+For bounded local changes, try [SE Playbook Compact](compact/README.md), an opt-in, single-skill pilot. It installs separately and does not replace the lifecycle or your project's gates.
+
 ---
 
 ## Why `se-playbook`?
@@ -15,13 +17,13 @@ AI coding agents generate code quickly, yet without explicit guardrails they opt
 - **Right-sized ceremony:** Calibrates every task upfront (`prototype`, `lean`, or `full`) so a throwaway clickdummy stays lightweight while production systems get full rigor.
 - **What humans leave unsaid:** Expands tacit domain exclusions, state transitions, bounds, concurrency, and abuse cases *before* code is written.
 - **Simplicity & security by construction:** Models data, state machines, and trust boundaries upfront rather than refactoring spaghetti or patching exploits later.
-- **Built for large and small models alike:** Concise checklists, cognitive model tiering (`reasoning` vs. `economy`), anti-spin circuit breakers, and machine-checked receipts keep even smaller execution models on the rails.
+- **Support for different model budgets:** Checklists, anti-spin limits, and receipt checks make handoffs explicit. The model tiers (`reasoning` vs. `economy`) are routing guidance; selection depends on the runner.
 
 ---
 
 ## Lifecycle & Proportional Rigor
 
-Every task enters through [`se-cycle`](skills/se-cycle/SKILL.md), which acts as pragmatic consultant, solution architect, and full-stack lead:
+For full lifecycle orchestration, start with [`se-cycle`](skills/se-cycle/SKILL.md), which acts as pragmatic consultant, solution architect, and full-stack lead:
 
 ```text
 Phase 0: Calibrate Track (prototype | lean | full) & Align Scope
@@ -122,8 +124,8 @@ cp /path/to/se-playbook/skills/mr-delivery/assets/pull-request.template.md .gith
 
 ## Core Mechanisms
 
-1. **Proof-Carrying Receipts (`assets/*.template.md`):** Claims like *"checked"* or *"tests pass"* are invalid without `file:line` references, test names, and verbatim command output. [`scripts/verify-checklist.mjs`](scripts/verify-checklist.mjs) deterministically rejects unfilled placeholders, unchecked items, bare `N/A` entries, and hallucinated file paths.
-2. **Cognitive Model Tiering (`playbook.yaml`):** Routes ambiguity-heavy stages (elicitation, architecture, contracts, debugging, adversarial review) to `reasoning` models while delegating bounded searches, triage, mechanical refactors, and delivery checks to fast, low-cost `economy` models.
+1. **Evidence Receipts (`assets/*.template.md`):** Claims like *"checked"* or *"tests pass"* need concrete evidence. [`scripts/verify-checklist.mjs`](scripts/verify-checklist.mjs) catches unfilled placeholders, unchecked items, and bare `N/A` entries. With `--repo`, it also checks that recognized `file:line` citations exist and are in range. It cannot prove a test ran or the citation supports the claim.
+2. **Cognitive Model Tiering (`playbook.yaml`):** Labels ambiguity-heavy stages such as architecture and debugging `reasoning`, and bounded work such as searches and delivery checks `economy`. The file does not select or launch models by itself.
 3. **Anti-Spin Circuit Breakers:** Agents never repeat a failing edit, build, or review approach more than **2 times**. On the second failure, coding stops and routes to [`systematic-debugging`](skills/systematic-debugging/SKILL.md) or backports upstream to [`system-design`](skills/system-design/SKILL.md) / [`requirements-engineering`](skills/requirements-engineering/SKILL.md).
 
 ---

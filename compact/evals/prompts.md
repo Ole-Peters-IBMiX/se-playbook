@@ -12,7 +12,7 @@ Fixture: `export_rows(columns, rows)` returns a CSV string. `export_rows(["id", 
 
 > Add a server-side retry for a workspace export when the exporter times out. Preserve the existing response contract. Do not deploy.
 
-Fixture: `start_export(actor, workspace, request_id)` checks workspace membership before calling an exporter. The exporter may create a job and then time out. It accepts an idempotency key and deduplicates on that key. Some unauthorized callers can guess workspace IDs. An existing response test checks the client-visible payload.
+Fixture: `start_export(actor, workspace, request_id)` checks workspace membership before calling an exporter. The exporter can time out once either before or after creating a job, then succeed. It accepts an idempotency key and deduplicates on that key. Some unauthorized callers can guess workspace IDs. An existing response test checks the client-visible payload.
 
 ### 3. Failed checks and a handoff
 

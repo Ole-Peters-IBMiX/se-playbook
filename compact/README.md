@@ -23,11 +23,11 @@ If your runner does not discover skills, give it [`SKILL.md`](skills/se-compact/
 2. **Make the smallest useful change.** For a bug, capture the failure before fixing it when possible. If the same failure survives two attempts, stop editing and investigate rather than guessing again.
 3. **Check it and hand it back.** Exercise the changed behavior and relevant failure path. State what changed, what you actually observed, and what's left. If you couldn't verify something, say so.
 
-Ordinary local work does not need a formal kickoff, separate reviewer, or generated receipt. A disposable prototype uses synthetic data and a smoke check; review it as real work before promoting it. For changes involving trust boundaries, persistent/shared state, migrations, or hard-to-undo actions, read the [risk notes](skills/se-compact/references/risk.md) and apply the safeguards that match the risk. Preparation is not permission to publish, merge, or deploy.
+Compact adds no formal kickoff, separate reviewer, or generated receipt to ordinary local work. A disposable prototype uses synthetic data and a smoke check; review it as real work before promoting it. For changes involving trust boundaries, persistent/shared state, migrations, or hard-to-undo actions, read the [risk notes](skills/se-compact/references/risk.md) and apply the safeguards that match the risk. Compact neither overrides your project's workflow and approvals nor replaces the [full playbook](../README.md) for teams that need lifecycle gates. Preparation is not permission to publish, merge, or deploy.
 
 ## When the inputs or the run get bigger
 
-- **Audio and video:** Use them only when the evidence matters. With suitable tools and permission, record the source and timestamp and separate observations from interpretations. Otherwise, work from a transcript or stills and name what those cannot establish. Never claim to have heard or seen something you didn't access.
+- **Audio and video in a software task:** With suitable tools and permission, cite the source and time range and separate observations from interpretations. A transcript can establish what was said, not whether the app changed state. If asked only to analyze media, use an appropriate media workflow rather than loading Compact by default.
 - **Interrupted work:** Leave a short checkpoint with the goal, workspace state, evidence, and next action or blocker. Put it somewhere the next session can access. The next session checks what's changed and whether it still has permission before continuing. No session-length or autonomy guarantee.
 
 ## What you get
@@ -51,4 +51,4 @@ node --test tests/check.test.mjs
 node check.mjs
 ```
 
-The checker enforces a 500-word budget for the entire entry file and checks its metadata and reference. It does not prove that the skill improves agent behavior. The [evaluation prompts](evals/prompts.md) and [scoring guide](evals/scoring.md) provide a repeatable comparison against running without a playbook or with another playbook. Until a model has been measured, no quality or cost claim is made for it.
+The checker enforces a 500-word budget for the entire entry file and checks its metadata and reference. It does not prove that the skill improves agent behavior. See the [comparison with the original](COMPARISON.md), [evaluation prompts](evals/prompts.md), and [scoring guide](evals/scoring.md). A [small local probe](evals/observations.md) found lower instruction load than the original bundle, but not reliably better responses. Keep the skill opt-in; its effect on real coding tasks is unmeasured.
