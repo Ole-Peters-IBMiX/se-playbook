@@ -51,3 +51,7 @@ test('rejects absent, empty or unlinked risk notes', (t) => {
   rejects(check(t, entry, '  \n'), /references\/risk\.md/);
   rejects(check(t, entry.replace('references/risk.md', 'references/other.md')), /risk notes link/);
 });
+
+test('rejects a risk link present only in a comment', (t) => {
+  rejects(check(t, header + '# Work\n\n<!--\nRead [the notes](references/risk.md).\n-->\n'), /risk notes link/);
+});
