@@ -40,7 +40,7 @@ Requirements ──► Ticket ──► Branch ──► Design ──► Plan �
 |---|---|---|
 | **`prototype`** | Clickdummy, UX mock, feasibility PoC | 5-line scope, rapid isolated build, live smoke check, universal safety floor. *Hard promotion gate before any production use.* |
 | **`lean`** | Bounded feature, standalone tool, focused bugfix | Single compact [lean contract](skills/ticket-definition/assets/lean-contract.template.md), TDD (`red → green`), boundary security checks, one independent review, live QA. |
-| **`full`** | Real security boundaries (auth, sanitization, untrusted-input limits or parsing), shared or critical systems | Full 11-stage pipeline with dedicated receipts, independent + adversarial review, repo-wide defect class sweep, merge-result CI, and rollback verification. |
+| **`full`** | Changes to real security boundaries (including parser or limit changes that enforce them), shared contracts or state, or critical operations | Full 11-stage pipeline with dedicated receipts, independent + adversarial review, repo-wide defect class sweep, merge-result CI, and rollback verification. |
 
 > **Universal Safety Floor (all tracks):** Zero hardcoded secrets, safe command/SQL/path sinks, strict boundary guard order (`AuthN → Object/State AuthZ → Size Limit → Parse`), and untrusted inputs never treated as instructions.
 

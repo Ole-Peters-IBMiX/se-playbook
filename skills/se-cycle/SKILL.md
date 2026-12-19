@@ -16,13 +16,15 @@ For each new ticket, read the current `se-cycle` and project instructions.
 State what should change, what must stay true, and who or what could be affected.
 Check the relevant code or contract if the scope is unclear. Pick the first match:
 
-1. **`full` — a change that affects a real security boundary or shared behavior.**
-   This includes changes to authentication, authorization, sanitization, input
-   limits, or parsing of untrusted data, even if the diff is small. A routine
-   fix that leaves those controls and shared behavior unchanged is not `full`
-   just because it lives in a production repository. Use `full`
-   also for changes affecting regulated data or money, shared state or
-   contracts, distributed consumers, or live infrastructure or migrations.
+1. **`full` — a change to a real security boundary, shared contract or state,
+   or critical operation.** Choose by what the change affects, not the kind of
+   code it touches. Changes to authentication, authorization, sanitization, or
+   the parsing and limits that enforce a trust boundary are `full` even in a
+   one-line diff. Reading text is not itself a security boundary: a local fix
+   to recognize Markdown checkbox syntax can be `lean` if it leaves security
+   rules, release policy, and shared contracts unchanged. Use `full` also for
+   changes affecting regulated data or money, distributed consumers, live
+   infrastructure, or migrations.
    Run every applicable stage with dedicated receipts, adversarial review,
    defect-class sweep, merge-result CI, and deployment/recovery checks.
    Only a written owner decision can allow `lean` for a security-boundary

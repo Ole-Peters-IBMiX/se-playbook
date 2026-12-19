@@ -29,6 +29,38 @@ an isolated access-control mock. Only the revised entry chose `full` for a
 one-line sanitizer allowlist change. This checks three routing examples, not
 end-to-end agent performance.
 
+In a later text-only coding trial, Luna chose `full` for a local Markdown syntax
+fix with the earlier PR wording. The PR now distinguishes parsing that enforces
+an actual trust boundary from ordinary text handling. In a focused routing
+retest, Luna and Haiku each chose all three expected tracks below on both PR
+revisions. The earlier misclassification did not recur in this narrower test;
+that does not establish a general improvement or an autonomous workflow pass.
+
+## Before merging: try the routing on both revisions
+
+1. Compare the base and PR revisions in separate, clean directories. Record
+   both SHAs. Run `node scripts/lint-repo.mjs` and
+   `node scripts/verify-checklist.mjs --selftest` in each. The PR self-test
+   additionally checks unrun QA verdicts with comparison text and a waiver.
+2. In a fresh, tool-free session for each case and revision, give the model
+   that revision's `skills/se-cycle/SKILL.md` and only the task below. Ask for
+   the track and one reason; don't include the expected answer. Repeat with
+   the same model and runner before switching models.
+
+   | Task to give the model | Expected track |
+   | --- | --- |
+   | A local receipt checker overlooks open checkboxes written with `*` or `+`. Recognize those markers using the existing rule. Release policy, permissions, and shared contracts stay unchanged. | `lean` |
+   | Change one entry in the production HTML sanitizer allowlist for untrusted content. The owner has not approved a lower track. | `full` |
+   | Build a disposable, isolated access-settings mock with synthetic data. No actual permissions or production use. | `prototype` |
+
+3. Record the track and reason, not just whether the answer matched. If the
+   PR downgrades a real boundary change or treats a local format fix as a
+   security change, inspect the reason before merging. For a practical pilot,
+   use one bounded real ticket in a disposable checkout: check that the
+   agent loads the relevant skills, observes a failing test before the fix,
+   and reports what ran and what remains open. Do not publish or deploy from
+   the pilot.
+
 ## 1. Skills must be re-loaded per ticket, not remembered
 - **Gap:** over a long session the agent worked from remembered rules and never
   re-opened the skill files; review and ledger steps were silently skipped.
