@@ -29,7 +29,9 @@ export function verifyArtifactText(text, repoRoot = null) {
     if (/\b(TODO|TBD|FIXME)\b/.test(line)) {
       issues.push(`line ${ln}: unresolved marker (TODO/TBD/FIXME)`)
     }
-    if (/\bNOT-RUN\b/.test(line) && !/zero\s+NOT-RUN|vs\s+NOT-RUN/i.test(line)) {
+    // Exempt only the comparison phrase, not a verdict elsewhere on the line.
+    const verdictText = line.replace(/\b(?:zero|vs)\s+NOT-RUN\b/gi, '')
+    if (/\bNOT-RUN\b/i.test(verdictText)) {
       issues.push(`line ${ln}: unresolved NOT-RUN check`)
     }
     if (/\bN\/?A\b/.test(line) && !/N\/?A\s*(?:—|--|-|:)\s*\S+/.test(line)) {
@@ -93,7 +95,9 @@ function runSelftest() {
   const pendingQa = '| AC-1 | staging @ image-1 | export succeeds | `NOT-RUN` | Local PASS vs NOT-RUN on staging; target unavailable. |'
   const passedQa = '| AC-1 | staging @ image-1 | export succeeds | `PASS` | Export returned the expected rows on staging. |'
   const comparisons = 'Recorded checks run vs NOT-RUN; zero NOT-RUN checks remain.'
+  const waivedQa = `${pendingQa}\n- AC-1 waiver: QA owner, approval record 42, staging only.`
   if (!verifyArtifactText(pendingQa).some((issue) => issue.includes('unresolved NOT-RUN check')) ||
+      !verifyArtifactText(waivedQa).some((issue) => issue.includes('unresolved NOT-RUN check')) ||
       verifyArtifactText(passedQa).length !== 0 ||
       verifyArtifactText(comparisons).length !== 0) {
     console.error('verify-checklist selftest FAILED: expected NOT-RUN verdict to block while PASS is accepted')

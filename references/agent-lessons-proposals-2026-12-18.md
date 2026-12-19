@@ -4,6 +4,31 @@ Status: **PROPOSAL for human review.** Nothing here is binding until the owner
 merges it. Each item names the gap, the evidence (what went wrong or nearly
 went wrong), and a concrete change. Product-neutral on purpose.
 
+## First implementation pass
+
+This pass implements five proposals in the existing skills, not a new path:
+
+- **1 — Current skills:** reload the active skill on entry or resumption; no
+  universal pre-load list and no self-attested `Skills loaded` receipt.
+- **2 — Analyst brief:** pin revisions, require read-only evidence, and recheck
+  reports against the current base in the existing collaboration notes.
+- **4 — Preserve local work:** use a disposable snapshot for mutations; do not
+  require a WIP commit or restore over pending edits.
+- **6 — QA verdicts:** record per-target evidence and mark unrun checks as
+  `NOT-RUN`; a result is not a pass merely because it has an owner waiver.
+- **7 — Boundary changes:** default real security-boundary changes to `full`,
+  with the narrow owner-approved exception documented in `se-cycle`.
+
+The remaining items below are still proposals. In particular, guard mutation
+and defect-class sweeps already exist; the first pass avoids adding another
+mandatory record or repeating those rules.
+
+A local routing smoke test (Llama 3.1, one run per case) compared the original
+and revised entry. Both chose `lean` for a bounded CSV bug and `prototype` for
+an isolated access-control mock. Only the revised entry chose `full` for a
+one-line sanitizer allowlist change. This checks three routing examples, not
+end-to-end agent performance.
+
 ## 1. Skills must be re-loaded per ticket, not remembered
 - **Gap:** over a long session the agent worked from remembered rules and never
   re-opened the skill files; review and ledger steps were silently skipped.

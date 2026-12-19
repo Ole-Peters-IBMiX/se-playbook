@@ -38,9 +38,19 @@ QA, a named human confirms the verdict of record.
 4. **Disclose Local-Run Limits Honestly (When Staging Is Unavailable).**
    - A developer-box run (`local, <what is faked: single process, mock IdP,
      in-memory DB>`) proves local behavior only and is **not** staging QA.
-     List per criterion what still awaits the declared target environment.
+     Keep local evidence separate from the required target result.
 
 ## Exit Gate
-Complete [assets/qa-verdict.template.md](assets/qa-verdict.template.md). Work
-advances to release only when every AC is `PASS` on the declared environment
-(or carries a named human owner waiver).
+Use [assets/qa-verdict.template.md](assets/qa-verdict.template.md) to record one
+verdict per criterion and target: `PASS`, `FAIL`, or `NOT-RUN`. Include the
+actual environment, artifact identity, method, and evidence. For a check not
+run, name the blocker and next action instead of inventing evidence.
+
+A report with an unresolved `NOT-RUN` is a valid draft, not a green gate.
+`verify-checklist.mjs` rejects unrun verdicts even when a waiver is documented;
+it cannot validate a waiver or decide release readiness. Advance only after all
+criteria pass on the declared target, or when the project's human approval
+process explicitly accepts a scoped waiver from a named owner. Keep the original
+verdict and approval in the record; never change it to `PASS` to clear a check.
+If the project requires the automated check to pass and has no exception
+process, the release stays blocked.
