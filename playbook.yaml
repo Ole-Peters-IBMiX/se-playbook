@@ -5,7 +5,7 @@ standard: agentskills.io
 tracks:
   prototype: "Disposable clickdummy, UX mock, or feasibility PoC — fast feedback + universal safety floor; promotion gate required before production"
   lean: "Bounded feature, standalone tool, or focused bugfix — compact combined contract + TDD + secure-coding + single independent review + live QA"
-  full: "Shared-state, multi-tenant, regulated, schema-changing, or critical production work — full 11-stage pipeline + adversarial review + class sweep"
+  full: "Changes to real security boundaries (auth, sanitization, boundary-enforcing input parsing or limits), shared contracts/state, or critical operations — full 11-stage pipeline + adversarial review + class sweep"
 cycle:
   - requirements
   - ticket
