@@ -44,3 +44,7 @@ metadata:
   on your own feature branch. Notify active reviewers whenever SHAs change.
 - **DON'T** rewrite history on shared integration or release branches.
 - **DON'T** bundle unrelated drive-by edits into a ticket branch.
+- **DON'T** restore, reset, or overwrite files with pending work, including
+  staged or untracked changes. For temporary experiments, use a disposable
+  checkout of the exact intended snapshot or an isolated copy that includes
+  needed uncommitted edits. Do not commit unrelated work to make it safe.

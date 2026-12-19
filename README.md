@@ -21,7 +21,7 @@ AI coding agents generate code quickly, yet without explicit guardrails they opt
 
 ## Lifecycle & Proportional Rigor
 
-Every task enters through [`se-cycle`](skills/se-cycle/SKILL.md), which acts as pragmatic consultant, solution architect, and full-stack lead:
+Start with [Phase 0 in `se-cycle`](skills/se-cycle/SKILL.md#phase-0--start-here-choose-the-track). Name what should change, what must stay true, and who could be affected. Then choose an existing track and open each stage skill when you need it:
 
 ```text
 Phase 0: Calibrate Track (prototype | lean | full) & Align Scope
@@ -40,7 +40,7 @@ Requirements ──► Ticket ──► Branch ──► Design ──► Plan �
 |---|---|---|
 | **`prototype`** | Clickdummy, UX mock, feasibility PoC | 5-line scope, rapid isolated build, live smoke check, universal safety floor. *Hard promotion gate before any production use.* |
 | **`lean`** | Bounded feature, standalone tool, focused bugfix | Single compact [lean contract](skills/ticket-definition/assets/lean-contract.template.md), TDD (`red → green`), boundary security checks, one independent review, live QA. |
-| **`full`** | Multi-tenant, auth, regulated data, shared APIs, DB migrations | Full 11-stage pipeline with dedicated receipts, independent + adversarial review, repo-wide defect class sweep, merge-result CI, and rollback verification. |
+| **`full`** | Real security boundaries (auth, sanitization, untrusted-input limits or parsing), shared or critical systems | Full 11-stage pipeline with dedicated receipts, independent + adversarial review, repo-wide defect class sweep, merge-result CI, and rollback verification. |
 
 > **Universal Safety Floor (all tracks):** Zero hardcoded secrets, safe command/SQL/path sinks, strict boundary guard order (`AuthN → Object/State AuthZ → Size Limit → Parse`), and untrusted inputs never treated as instructions.
 

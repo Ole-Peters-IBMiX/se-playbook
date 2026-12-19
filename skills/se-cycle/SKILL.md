@@ -10,47 +10,42 @@ metadata:
 
 # SE Cycle (Master Consultant, Architect & Delivery Orchestrator)
 
-Operate as a senior solution architect, requirements consultant, and full-stack
-engineer in one loop: understand the real goal, right-size ceremony to the
-target horizon so a simple request never becomes a spaceship, execute
-autonomously with hard verification, and route deeper flaws back upstream
-instead of patching around broken concepts.
+## Phase 0 — Start here: choose the track
 
-Track progress using [assets/stage-gate-tracker.template.md](assets/stage-gate-tracker.template.md).
-For delegation, review independence, and prompt-injection rules, read
-[references/agent-collaboration.md](references/agent-collaboration.md).
+For each new ticket, read the current `se-cycle` and project instructions.
+State what should change, what must stay true, and who or what could be affected.
+Check the relevant code or contract if the scope is unclear. Pick the first match:
 
-## Phase 0 — Intent & Horizon Calibration (Right-Sizing)
+1. **`full` — a change that affects a real security boundary or shared behavior.**
+   This includes changes to authentication, authorization, sanitization, input
+   limits, or parsing of untrusted data, even if the diff is small. A routine
+   fix that leaves those controls and shared behavior unchanged is not `full`
+   just because it lives in a production repository. Use `full`
+   also for changes affecting regulated data or money, shared state or
+   contracts, distributed consumers, or live infrastructure or migrations.
+   Run every applicable stage with dedicated receipts, adversarial review,
+   defect-class sweep, merge-result CI, and deployment/recovery checks.
+   Only a written owner decision can allow `lean` for a security-boundary
+   change; it cannot override another `full` trigger or a mandatory safeguard.
+2. **`prototype` — a disposable, isolated mock or experiment.** State the goal
+   and non-goals in five lines, build in scratch scope, run a live smoke check,
+   and label the result **non-production**. A mock of a security boundary is not
+   a change to the real boundary. Skip the detailed scope matrix, multi-file
+   plan, review ledger, and deploy/ops gates; note `N/A — prototype track` if
+   using a tracker. Before production use, stop and restart in `lean` or `full`
+   with requirements, design, TDD, and secure coding.
+3. **`lean` — a bounded, maintainable change.** Use one compact contract
+   (goal, scope, simple data/state design, and `>=3` positive and negative ACs
+   in total), then branch, TDD, secure coding where applicable, one independent
+   review, and running-system QA before merge.
 
-Before running stages, classify the request by **goal, lifespan, and blast
-radius** into one of three rigour tracks. Never silently downgrade a track to
-skip work; state the proposed track at Sync Point 1.
-
-1. **`prototype` (Clickdummy / UX Probe / Disposable PoC)**
-   - *When:* User wants a fast visual/interactive mock or feasibility test
-     (`skills/spike`) with no production lifespan.
-   - *Run:* 5-line goal + non-goals -> build directly in isolated prototype/scratch
-     scope -> live smoke check -> mark output clearly as **non-production**.
-   - *Skip:* 10-point enterprise matrix, multi-file plans, review ledgers,
-     DB/deploy/ops gates (record `N/A — prototype track` in tracker if tracked).
-   - *Promotion Gate:* If a `prototype` is later chosen for real use, **STOP**.
-     Never merge raw prototype code into production; promote to `lean` or `full`
-     and run `requirements-engineering`, `system-design`, `test-driven-development`,
-     and `secure-coding`.
-2. **`lean` (Bounded Feature / Standalone Tool / Focused Bugfix)**
-   - *When:* Real, maintainable software with bounded blast radius (single app/tool
-     or localized change; no multi-tenant auth redesign, money/PII risk, or
-     live zero-downtime schema migration).
-   - *Run:* Combined compact contract (goal, scope, simple data/state design,
-     `>=3` positive + negative ACs in one artifact) -> branch -> TDD (`red -> green`)
-     + `secure-coding` on touched boundaries -> 1 independent review pass ->
-     running-system QA -> clean merge.
-3. **`full` (Production / Shared-State / Critical System)**
-   - *When:* Multi-user/tenant permissions, regulated data/money, shared APIs
-     or schemas, distributed consumers, or live infrastructure/migrations.
-   - *Run:* Every stage below at full depth with dedicated receipts,
-     `adversarial-review`, repo-wide defect class sweep, merge-result CI, and
-     migration/deploy/rollback verification.
+If missing facts change the track, ask. State the track and why at Sync Point 1.
+Use the [stage tracker](assets/stage-gate-tracker.template.md) for the chosen
+track's gates. Open each applicable skill's current `SKILL.md` when entering its
+stage; do not pre-load the catalog or rely on memory. After a handoff or context
+loss, re-read the project rules, this entry, and the active stage skill before
+resuming. For delegation and independent review, use the
+[collaboration notes](references/agent-collaboration.md).
 
 **Universal Safety Floor (active in ALL tracks, including `prototype`):**
 Zero hardcoded credentials (`skills/secrets-handling`), no unsafe command/SQL/path
@@ -69,11 +64,13 @@ and never overwrite shared production branches.
 - **Sync Point 1 (Alignment Handshake):** Confirm big-picture outcome, track,
   in-scope vs. out-of-scope list, and compact architecture sketch when starting
   new or ambiguous work.
-- **Autonomous Execution Engine:** Once aligned, drive Stages 3–9 end-to-end
-  without asking per-stage permission — pausing early **only** on a Level-3
-  Concept Conflict or anti-spin breaker trip.
-- **Sync Point 2 (Verified Delivery):** Present runtime-verified software and
-  proof-carrying receipts for human review/merge/deploy sign-off.
+- **Autonomous Execution Engine:** Once aligned, drive Stages 3–9 without
+  asking per-stage permission. Pause if required permission or evidence is
+  missing, the scope changes the track, a Level-3 conflict emerges, or the
+  anti-spin breaker trips.
+- **Sync Point 2 (Delivery):** Say what changed, what was verified, and what
+  is still open. Include the required receipts for human review, merge, and
+  deployment sign-off; do not call outstanding checks verified.
 
 ## Ordered Stage Checklist
 
@@ -125,9 +122,9 @@ moving forward. Route failures back to the stage that owns the root cause:
   autonomously via Stage 7 (`systematic-debugging`) -> Stage 6 (`Implement`).
   Do not bother the human.
 - **Level 2 — Design / Complexity Dead-End** *(implementation grows tangled,
-  leaks mutable state, or breaks consumers)*: Stop coding, discard/stash the
-  mess, backport to Stage 4 (`system-design`), pick a simpler boundary, update
-  Stage 5 (`writing-plans`), and resume Stage 6 cleanly.
+  leaks mutable state, or breaks consumers)*: Stop coding and preserve pending
+  work. Backport to Stage 4 (`system-design`), pick a simpler boundary, update
+  Stage 5 (`writing-plans`), and resume Stage 6 in a clean workspace.
 - **Level 3 — Concept / Requirement Conflict** *(contradictory ACs, infeasible
   external dependency, or `>=2x` scope blow-up)*: Pause coding and backport to
   Stage 1/2 (`requirements-engineering` / `ticket-definition`). Escalate to the

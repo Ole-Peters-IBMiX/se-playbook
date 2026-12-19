@@ -15,6 +15,10 @@ inputs, permissions, state transitions, files, DB, network calls, or AI tools.
 
 ## Ordered Checklist (No Shortcuts)
 
+For any deliberate mutation below, use a disposable copy of the exact code
+under test, including relevant pending edits. Never restore or reset the
+original workspace to prepare or undo a mutation.
+
 1. **Red First (Commit Before Fix).**
    - Drive the real runtime entry point (router/handler/CLI/component — never
      hand-injected internal state) with a test that reproduces the missing
