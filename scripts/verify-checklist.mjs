@@ -88,7 +88,19 @@ function runSelftest() {
     process.exit(1)
   }
 
-  console.log('verify-checklist selftest OK (control passed, unfilled & hallucinated receipts caught)')
+  // A QA verdict of NOT-RUN must block the gate, even if the evidence
+  // column contains wording allowed for prose comparisons.
+  const pendingQa = '| AC-1 | staging @ image-1 | export succeeds | `NOT-RUN` | Local PASS vs NOT-RUN on staging; target unavailable. |'
+  const passedQa = '| AC-1 | staging @ image-1 | export succeeds | `PASS` | Export returned the expected rows on staging. |'
+  const comparisons = 'Recorded checks run vs NOT-RUN; zero NOT-RUN checks remain.'
+  if (!verifyArtifactText(pendingQa).some((issue) => issue.includes('unresolved NOT-RUN check')) ||
+      verifyArtifactText(passedQa).length !== 0 ||
+      verifyArtifactText(comparisons).length !== 0) {
+    console.error('verify-checklist selftest FAILED: expected NOT-RUN verdict to block while PASS is accepted')
+    process.exit(1)
+  }
+
+  console.log('verify-checklist selftest OK (controls passed, unfilled, hallucinated & NOT-RUN receipts caught)')
 }
 
 const args = process.argv.slice(2)
