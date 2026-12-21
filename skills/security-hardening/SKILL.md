@@ -37,9 +37,11 @@ vulnerability/SAST/image scan backlogs.**
       design/migration branch — never mix into routine hardening.
 3. **Verify Against Baseline Honestly.**
    - Run repo policy/scanner scripts (`exit 0` required).
-   - Compare test suite against base commit (`stash -> run -> pop -> compare`):
-     report `zero new failures vs baseline @ <sha>`. State explicitly what
-     requires a deployed staging smoke test.
+   - Run the same test suite against the pinned base SHA in a separate,
+     disposable checkout. Do not stash, reset, or overwrite pending work.
+     Compare the results and report new failures, or
+     `zero new failures vs baseline @ <sha>` if none. State what requires a
+     deployed staging smoke test.
 
 ## Exit Gate
 100% of reported findings are accounted for as **fixed** (resolved version

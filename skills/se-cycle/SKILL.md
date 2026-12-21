@@ -13,6 +13,10 @@ metadata:
 ## Phase 0 — Start here: choose the track
 
 For each new ticket, read the current `se-cycle` and project instructions.
+Identify the project's mandatory checks and approvals, then follow them on every
+track. Use the playbook for decisions the project leaves open. Neither a track
+choice nor a local check replaces a required check or approval. If rules
+conflict, stop and ask the owner; do not bypass a safeguard.
 State what should change, what must stay true, and who or what could be affected.
 Check the relevant code or contract if the scope is unclear. Pick the first match:
 

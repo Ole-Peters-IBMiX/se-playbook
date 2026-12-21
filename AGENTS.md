@@ -8,10 +8,12 @@ names, no secrets, no personal data.
 
 ## The cycle & proportional rigour
 **Phase 0 (Calibration):** start with `skills/se-cycle` for each new ticket.
-Choose an existing track by goal and risk: `full` for real security boundaries
-or shared/critical systems, `prototype` for isolated disposable work, and
-`lean` for bounded maintainable work. Follow `se-cycle` for downgrade and
-prototype promotion rules. Load applicable stage skills when needed.
+Follow required project checks and approvals on every track; use the playbook
+for the decisions the project leaves open. Choose an existing track by goal
+and risk: `full` for real security boundaries or shared/critical systems,
+`prototype` for isolated disposable work, and `lean` for bounded maintainable
+work. Follow `se-cycle` for downgrade and prototype promotion rules. Load
+applicable stage skills when needed.
 
 **Forward pipeline:**
 calibration → requirements → ticket → branch → design → plan → TDD (+ secure-coding) →
