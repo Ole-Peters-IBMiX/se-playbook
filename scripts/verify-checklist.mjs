@@ -10,13 +10,49 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 
+const QA_COLUMNS = [
+  'AC / Guard Case',
+  'Environment @ Artifact ID / SHA',
+  'Method & Expected Outcome',
+  'Verdict',
+  'Observation / Evidence or Blocker',
+]
+
+// The shipped QA template uses a Markdown pipe table. An escaped pipe is
+// evidence text, not a column boundary. Outer pipes are optional.
+function tableCells(line) {
+  if (!line.includes('|')) return null
+  const text = line.trim()
+  const cells = ['']
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i]
+    if (char === '\\' && ['\\', '|'].includes(text[i + 1])) {
+      cells[cells.length - 1] += char + text[++i]
+    } else if (char === '|') {
+      cells.push('')
+    } else {
+      cells[cells.length - 1] += char
+    }
+  }
+  if (cells.length === 1) return null
+  if (text.startsWith('|')) cells.shift()
+  if (cells.at(-1) === '') cells.pop()
+  return cells.map((cell) => cell.trim())
+}
+
 export function verifyArtifactText(text, repoRoot = null) {
   const issues = []
   const lines = text.split('\n')
+  let qaHeaderLine = null
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
     const ln = i + 1
+    const cells = tableCells(line)
+    const isQaHeader = cells?.length === QA_COLUMNS.length &&
+      QA_COLUMNS.every((column, index) => cells[index] === column)
+    if (isQaHeader) qaHeaderLine = ln
+    else if (!cells) qaHeaderLine = null
 
     if (/^\s*-\s*\[\s\]\s+/.test(line)) {
       issues.push(`line ${ln}: unchecked checklist item: ${line.trim()}`)
@@ -29,10 +65,27 @@ export function verifyArtifactText(text, repoRoot = null) {
     if (/\b(TODO|TBD|FIXME)\b/.test(line)) {
       issues.push(`line ${ln}: unresolved marker (TODO/TBD/FIXME)`)
     }
-    // Exempt only the comparison phrase, not a verdict elsewhere on the line.
-    const verdictText = line.replace(/\b(?:zero|vs)\s+NOT-RUN\b/gi, '')
-    if (/\bNOT-RUN\b/i.test(verdictText)) {
-      issues.push(`line ${ln}: unresolved NOT-RUN check`)
+    if (qaHeaderLine !== null) {
+      const isSeparator = ln === qaHeaderLine + 1 && cells.length === QA_COLUMNS.length &&
+        cells.every((cell) => /^:?-+:?$/.test(cell))
+      if (!isQaHeader && !isSeparator) {
+        if (cells.length !== QA_COLUMNS.length) {
+          issues.push(`line ${ln}: invalid QA row; expected ${QA_COLUMNS.length} columns`)
+        } else {
+          const verdict = cells[3].replace(/^`([^`]*)`$/, '$1').toUpperCase()
+          if (verdict === 'NOT-RUN') {
+            issues.push(`line ${ln}: unresolved NOT-RUN check`)
+          } else if (verdict !== 'PASS' && verdict !== 'FAIL') {
+            issues.push(`line ${ln}: invalid QA verdict; use PASS, FAIL, or NOT-RUN`)
+          }
+        }
+      }
+    } else {
+      // Other receipts may still record pending checks in prose.
+      const verdictText = line.replace(/\b(?:zero|vs)\s+NOT-RUN\b/gi, '')
+      if (/\bNOT-RUN\b/i.test(verdictText)) {
+        issues.push(`line ${ln}: unresolved NOT-RUN check`)
+      }
     }
     if (/\bN\/?A\b/.test(line) && !/N\/?A\s*(?:—|--|-|:)\s*\S+/.test(line)) {
       issues.push(`line ${ln}: bare N/A without explicit justification ('N/A — <reason>')`)
