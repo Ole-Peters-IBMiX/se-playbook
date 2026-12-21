@@ -104,7 +104,43 @@ function runSelftest() {
     process.exit(1)
   }
 
-  console.log('verify-checklist selftest OK (controls passed, unfilled, hallucinated & NOT-RUN receipts caught)')
+  // Use the same table layout as the QA receipt, not just isolated status words.
+  const qaHeader = [
+    '| AC / Guard Case | Environment @ Artifact ID / SHA | Method & Expected Outcome | Verdict | Observation / Evidence or Blocker |',
+    '|---|---|---|---|---|',
+  ].join('\n')
+  const qaRow = (verdict, evidence) =>
+    `${qaHeader}\n| AC-1 | staging @ image-1 | display job status | ${verdict} | ${evidence} |`
+  const qaCases = [
+    ['passing verdict with a literal status in its evidence',
+      qaRow('`PASS`', 'UI showed `not-run` \\| retry pending, as expected.'), null],
+    ['passing verdict without inline code',
+      qaRow('PASS', 'Expected status displayed.'), null],
+    ['honestly recorded failed verdict',
+      qaRow('`FAIL`', 'The wrong status was displayed.'), null],
+    ['unrun verdict with a comparison in its evidence',
+      qaRow('`NOT-RUN`', 'Local PASS vs NOT-RUN on staging; target unavailable.'),
+      'unresolved NOT-RUN check'],
+    ['unrun verdict with an owner waiver',
+      `${qaRow('`NOT-RUN`', 'Target unavailable.')}\n\n- AC-1 waiver: QA owner, approval record 42, staging only.`,
+      'unresolved NOT-RUN check'],
+    ['status with no hyphen', qaRow('`NOT RUN`', 'Target unavailable.'), 'invalid QA verdict'],
+    ['invented verdict', qaRow('OK', 'Expected status displayed.'), 'invalid QA verdict'],
+    ['empty verdict', qaRow('', 'Expected status displayed.'), 'invalid QA verdict'],
+  ]
+  const failedQaCases = []
+  for (const [name, receipt, expectedIssue] of qaCases) {
+    const actual = verifyArtifactText(receipt)
+    if (expectedIssue ? !actual.some((issue) => issue.includes(expectedIssue)) : actual.length) {
+      failedQaCases.push(`${name}: expected ${expectedIssue ?? 'no issues'}; got ${actual.join('; ') || 'no issues'}`)
+    }
+  }
+  if (failedQaCases.length) {
+    console.error('verify-checklist selftest FAILED on QA tables:\n  ' + failedQaCases.join('\n  '))
+    process.exit(1)
+  }
+
+  console.log('verify-checklist selftest OK (controls passed; receipt and QA verdict checks passed)')
 }
 
 const args = process.argv.slice(2)
