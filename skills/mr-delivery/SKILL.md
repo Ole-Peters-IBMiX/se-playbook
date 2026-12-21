@@ -43,7 +43,12 @@ into `.github/PULL_REQUEST_TEMPLATE.md` in target repositories.
    - Answer every comment with an in-branch fix commit (TDD) or written
      rationale; resolve threads **only after** the fix commit is pushed.
 5. **Merge & Post-Merge Verification.**
+   - Record the QA gate and link the receipt: `PASS`, `BLOCKED` (with next
+     action), or `WAIVER ACCEPTED` (with the project's approval reference).
+     See the exit gate in `skills/qa-acceptance`. Do not treat an accepted
+     waiver as a passing test.
    - Merge only after human reviewer approval, green CI on the merge result,
-     and QA sign-off.
+     and QA sign-off. A project-accepted QA waiver can satisfy only the
+     checks it covers; it cannot replace CI or another required approval.
    - Re-read the merged commit on the target branch, re-run the test suite, and
      close the ticket with permanent MR + commit links.

@@ -36,7 +36,7 @@ metadata:
    - Verify authorship: `git log origin/<target>..HEAD --format='%an <%ae>'`.
 5. **Squash-Merge & Clean Up.**
    - Squash-merge with the ticket reference only after independent review,
-     green CI on the merge result, and running-system AC verification.
+     green CI on the merge result, and QA sign-off per `skills/qa-acceptance`.
    - Delete the feature branch and re-verify DoD on the merged commit.
 
 ## Do's & Don'ts
@@ -44,3 +44,7 @@ metadata:
   on your own feature branch. Notify active reviewers whenever SHAs change.
 - **DON'T** rewrite history on shared integration or release branches.
 - **DON'T** bundle unrelated drive-by edits into a ticket branch.
+- **DON'T** restore, reset, or overwrite files with pending work, including
+  staged or untracked changes. For temporary experiments, use a disposable
+  checkout of the exact intended snapshot or an isolated copy that includes
+  needed uncommitted edits. Do not commit unrelated work to make it safe.

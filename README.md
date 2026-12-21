@@ -15,13 +15,13 @@ AI coding agents generate code quickly, yet without explicit guardrails they opt
 - **Right-sized ceremony:** Calibrates every task upfront (`prototype`, `lean`, or `full`) so a throwaway clickdummy stays lightweight while production systems get full rigor.
 - **What humans leave unsaid:** Expands tacit domain exclusions, state transitions, bounds, concurrency, and abuse cases *before* code is written.
 - **Simplicity & security by construction:** Models data, state machines, and trust boundaries upfront rather than refactoring spaghetti or patching exploits later.
-- **Built for large and small models alike:** Concise checklists, cognitive model tiering (`reasoning` vs. `economy`), anti-spin circuit breakers, and machine-checked receipts keep even smaller execution models on the rails.
+- **Support for different model budgets:** Checklists, anti-spin limits, and receipt checks make handoffs explicit. Model tiers (`reasoning` vs. `economy`) are guidance; selection depends on the runner.
 
 ---
 
 ## Lifecycle & Proportional Rigor
 
-Every task enters through [`se-cycle`](skills/se-cycle/SKILL.md), which acts as pragmatic consultant, solution architect, and full-stack lead:
+Start with [Phase 0 in `se-cycle`](skills/se-cycle/SKILL.md#phase-0--start-here-choose-the-track). Name what should change, what must stay true, and who could be affected. Then choose an existing track and open each stage skill when you need it:
 
 ```text
 Phase 0: Calibrate Track (prototype | lean | full) & Align Scope
@@ -40,7 +40,7 @@ Requirements ──► Ticket ──► Branch ──► Design ──► Plan �
 |---|---|---|
 | **`prototype`** | Clickdummy, UX mock, feasibility PoC | 5-line scope, rapid isolated build, live smoke check, universal safety floor. *Hard promotion gate before any production use.* |
 | **`lean`** | Bounded feature, standalone tool, focused bugfix | Single compact [lean contract](skills/ticket-definition/assets/lean-contract.template.md), TDD (`red → green`), boundary security checks, one independent review, live QA. |
-| **`full`** | Multi-tenant, auth, regulated data, shared APIs, DB migrations | Full 11-stage pipeline with dedicated receipts, independent + adversarial review, repo-wide defect class sweep, merge-result CI, and rollback verification. |
+| **`full`** | Changes to real security boundaries (including parser or limit changes that enforce them), shared contracts or state, or critical operations | Full 11-stage pipeline with dedicated receipts, independent + adversarial review, repo-wide defect class sweep, merge-result CI, and rollback verification. |
 
 > **Universal Safety Floor (all tracks):** Zero hardcoded secrets, safe command/SQL/path sinks, strict boundary guard order (`AuthN → Object/State AuthZ → Size Limit → Parse`), and untrusted inputs never treated as instructions.
 
@@ -122,8 +122,8 @@ cp /path/to/se-playbook/skills/mr-delivery/assets/pull-request.template.md .gith
 
 ## Core Mechanisms
 
-1. **Proof-Carrying Receipts (`assets/*.template.md`):** Claims like *"checked"* or *"tests pass"* are invalid without `file:line` references, test names, and verbatim command output. [`scripts/verify-checklist.mjs`](scripts/verify-checklist.mjs) deterministically rejects unfilled placeholders, unchecked items, bare `N/A` entries, and hallucinated file paths.
-2. **Cognitive Model Tiering (`playbook.yaml`):** Routes ambiguity-heavy stages (elicitation, architecture, contracts, debugging, adversarial review) to `reasoning` models while delegating bounded searches, triage, mechanical refactors, and delivery checks to fast, low-cost `economy` models.
+1. **Evidence Receipts (`assets/*.template.md`):** Claims like *"checked"* or *"tests pass"* need concrete evidence. [`scripts/verify-checklist.mjs`](scripts/verify-checklist.mjs) catches unfilled placeholders, unchecked items, bare `N/A` entries, and unrun verdicts. With `--repo`, it also checks that recognized `file:line` citations exist and are in range. It cannot prove a test ran, a citation supports the claim, or a gate is approved.
+2. **Cognitive Model Tiering (`playbook.yaml`):** Labels ambiguity-heavy stages such as architecture and debugging `reasoning`, and bounded work such as searches and delivery checks `economy`. The file does not select or launch models by itself.
 3. **Anti-Spin Circuit Breakers:** Agents never repeat a failing edit, build, or review approach more than **2 times**. On the second failure, coding stops and routes to [`systematic-debugging`](skills/systematic-debugging/SKILL.md) or backports upstream to [`system-design`](skills/system-design/SKILL.md) / [`requirements-engineering`](skills/requirements-engineering/SKILL.md).
 
 ---

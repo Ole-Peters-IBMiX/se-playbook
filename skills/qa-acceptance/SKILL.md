@@ -38,9 +38,28 @@ QA, a named human confirms the verdict of record.
 4. **Disclose Local-Run Limits Honestly (When Staging Is Unavailable).**
    - A developer-box run (`local, <what is faked: single process, mock IdP,
      in-memory DB>`) proves local behavior only and is **not** staging QA.
-     List per criterion what still awaits the declared target environment.
+     Keep local evidence separate from the required target result.
 
 ## Exit Gate
-Complete [assets/qa-verdict.template.md](assets/qa-verdict.template.md). Work
-advances to release only when every AC is `PASS` on the declared environment
-(or carries a named human owner waiver).
+Use [assets/qa-verdict.template.md](assets/qa-verdict.template.md) to record one
+verdict per criterion and target: `PASS`, `FAIL`, or `NOT-RUN`. Include the
+actual environment, artifact identity, method, and evidence. For a check not
+run, name the blocker and next action instead of inventing evidence.
+
+Keep the criterion's actual verdict in the QA receipt. In the stage tracker and
+MR, record the QA gate separately:
+
+- **PASS** — every required check passed on the declared target.
+- **BLOCKED** — a required check failed, or a required unrun check has no
+  accepted exception. Name the blocker and next action. A receipt with
+  `NOT-RUN` alone is not sign-off.
+- **WAIVER ACCEPTED** — the project's human approval process accepted a scoped
+  exception for specific unrun checks, and the other required checks passed.
+  Link the QA receipt and approval record; name the criterion, target, owner,
+  and scope. The underlying verdict stays `NOT-RUN`.
+
+`verify-checklist.mjs` validates receipt structure, not release readiness. It
+rejects an unrun verdict even when the project accepts the waiver. Do not
+rewrite the verdict to clear it. Use the project's exception process; if a
+required gate cannot be waived, the release stays blocked. A QA waiver does
+not cover required CI or other independent gates.

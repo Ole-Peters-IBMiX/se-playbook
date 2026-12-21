@@ -1,16 +1,18 @@
 # QA Acceptance Verdict — <Ticket ID>
 
 - **Declared environment & what is real vs. faked:** `<e.g. staging-eu | local (mock IdP, single proc)>`
-- **Deployed artifact / commit SHA verified:** `<artifact_id @ sha>`
-- **Tester & human approver of record:** `<names>`
+- **Tester & human approver of record:** `<names or explicit pending approval>`
 
 ## Per-Criterion Verdict Table (Positive & Abuse Paths)
-| AC / Guard Case | Expected Outcome | Observed Outcome | Verdict (`PASS`/`FAIL`) | Evidence (`cmd output` / `screenshot path`) |
+| AC / Guard Case | Environment @ Artifact ID / SHA | Method & Expected Outcome | Verdict | Observation / Evidence or Blocker |
 |---|---|---|---|---|
-| AC-1 (Happy path) | `<expected>` | `<observed>` | `<PASS/FAIL>` | `<evidence>` |
-| AC-2 (Unauthorized / wrong object) | `<401/403/404>` | `<observed>` | `<PASS/FAIL>` | `<evidence>` |
-| AC-3 (State / limit / concurrency) | `<expected>` | `<observed>` | `<PASS/FAIL>` | `<evidence>` |
-| Smoke regression set | `<0 new failures>` | `<observed>` | `<PASS/FAIL>` | `<evidence>` |
+| AC-1 (Happy path) | `<target @ artifact>` | `<method and expected result>` | `<PASS, FAIL, or NOT-RUN>` | `<observed result and evidence, or blocker and next action>` |
+| AC-2 (Unauthorized / wrong object) | `<target @ artifact>` | `<method and expected denial>` | `<PASS, FAIL, or NOT-RUN>` | `<observed result and evidence, or blocker and next action>` |
+| AC-3 (State / limit / concurrency) | `<target @ artifact>` | `<method and expected result>` | `<PASS, FAIL, or NOT-RUN>` | `<observed result and evidence, or blocker and next action>` |
+| Smoke regression set | `<target @ artifact>` | `<method and baseline>` | `<PASS, FAIL, or NOT-RUN>` | `<observed result and evidence, or blocker and next action>` |
 
-## Remaining Environment-Only Checks / Waivers
-- `<None, or explicit item awaiting staging + named owner>`
+## Remaining Checks / Owner Waivers
+- `<None, or criterion + target + next action; include owner, approval reference, and scope for any waiver>`
+
+Keep every actual verdict above unchanged. Record the separate QA gate and any
+approval reference in the stage tracker and MR.

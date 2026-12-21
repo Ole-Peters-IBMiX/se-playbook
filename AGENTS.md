@@ -7,11 +7,13 @@ non-negotiable**. Keep every file product-neutral: no hostnames, no project
 names, no secrets, no personal data.
 
 ## The cycle & proportional rigour
-**Phase 0 (Calibration):** classify intent into `prototype` (disposable clickdummy/PoC),
-`lean` (bounded feature/standalone tool/bugfix), or `full` (shared-state, auth,
-regulated, schema, or critical production system) — see `skills/se-cycle`.
-Never build a spaceship for a throwaway prototype, and never promote a
-`prototype` to production without re-entering `lean`/`full` gates.
+**Phase 0 (Calibration):** start with `skills/se-cycle` for each new ticket.
+Follow required project checks and approvals on every track; use the playbook
+for the decisions the project leaves open. Choose an existing track by goal
+and risk: `full` for real security boundaries or shared/critical systems,
+`prototype` for isolated disposable work, and `lean` for bounded maintainable
+work. Follow `se-cycle` for downgrade and prototype promotion rules. Load
+applicable stage skills when needed.
 
 **Forward pipeline:**
 calibration → requirements → ticket → branch → design → plan → TDD (+ secure-coding) →

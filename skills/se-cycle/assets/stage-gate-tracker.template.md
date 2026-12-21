@@ -2,7 +2,8 @@
 
 Update sequentially for the calibrated track (`prototype` | `lean` | `full`).
 Do not advance a stage while the current gate lacks verifiable evidence. Mark
-track-skipped stages explicitly as `N/A — <track and reason>`.
+track-skipped stages explicitly as `N/A — <track and reason>`. Leave the QA
+box unchecked while its gate is `BLOCKED`.
 
 - [ ] **0. Calibration & Handshake (`se-cycle`):** Track: `<prototype | lean | full>` | Sync Point 1 aligned: `<yes>` | Assumed defaults & non-goals: `<path or inline>`
 - [ ] **1. Requirements (`requirements-engineering`):** Spec artifact: `<path/link>` | Implicit scope calibrated to track: `<yes>`
@@ -12,7 +13,7 @@ track-skipped stages explicitly as `N/A — <track and reason>`.
 - [ ] **5. Plan (`writing-plans`):** Plan location: `<path/link or N/A — single-commit or lean bounded task>`
 - [ ] **6. Implement (`test-driven-development` + `secure-coding`):** Red-test SHA: `<sha or N/A — prototype track>` | Green suite cmd + exit: `<cmd -> 0>` | Security floor & self-check: `<done>`
 - [ ] **7. Review (`code-review` + `adversarial-review`):** Reviewer(s): `<identity or N/A — prototype track>` | Head SHA: `<sha>` | Adversarial pass: `<done or N/A — reason>` | Class sweep: `<done or N/A — reason>`
-- [ ] **8. QA (`qa-acceptance`):** Environment + artifact ID: `<env@id>` | All active ACs / live smoke PASS: `<yes>`
+- [ ] **8. QA (`qa-acceptance`):** Environment + artifact ID: `<env@id>` | Gate: `<PASS, BLOCKED with next action, or WAIVER ACCEPTED>` | Evidence: `<QA receipt or prototype smoke output; approval reference if waived>`
 - [ ] **9. Merge & Verify (`mr-delivery` + `ci-gates`):** MR ref: `<id or N/A — unmerged prototype>` | Merge SHA: `<sha or N/A — reason>` | Post-merge suite green: `<cmd -> 0 or N/A — reason>`
 - [ ] **10. Deploy & Operate (`deployment` + `incident-response`):** Rollback target: `<id or N/A — non-deployed>` | Monitoring/alert check: `<evidence or N/A — non-deployed>`
 

@@ -15,6 +15,7 @@
 ### Verification Output (Verbatim, Zero Hedged Claims)
 - **Suite vs. baseline `<base_sha>`:** `<command -> X passed, 0 new failures>`
 - **Lint & type-check:** `<command -> exit 0>`
+- **QA gate:** `<PASS, BLOCKED with next action, or WAIVER ACCEPTED>` — `<QA receipt and project approval reference if waived>`
 
 ### Not in This MR (Deliberate Exclusions)
 - `<item + reason / follow-up ticket>`
