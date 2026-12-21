@@ -46,11 +46,20 @@ verdict per criterion and target: `PASS`, `FAIL`, or `NOT-RUN`. Include the
 actual environment, artifact identity, method, and evidence. For a check not
 run, name the blocker and next action instead of inventing evidence.
 
-A report with an unresolved `NOT-RUN` is a valid draft, not a green gate.
-`verify-checklist.mjs` rejects unrun verdicts even when a waiver is documented;
-it cannot validate a waiver or decide release readiness. Advance only after all
-criteria pass on the declared target, or when the project's human approval
-process explicitly accepts a scoped waiver from a named owner. Keep the original
-verdict and approval in the record; never change it to `PASS` to clear a check.
-If the project requires the automated check to pass and has no exception
-process, the release stays blocked.
+Keep the criterion's actual verdict in the QA receipt. In the stage tracker and
+MR, record the QA gate separately:
+
+- **PASS** — every required check passed on the declared target.
+- **BLOCKED** — a required check failed, or a required unrun check has no
+  accepted exception. Name the blocker and next action. A receipt with
+  `NOT-RUN` alone is not sign-off.
+- **WAIVER ACCEPTED** — the project's human approval process accepted a scoped
+  exception for specific unrun checks, and the other required checks passed.
+  Link the QA receipt and approval record; name the criterion, target, owner,
+  and scope. The underlying verdict stays `NOT-RUN`.
+
+`verify-checklist.mjs` validates receipt structure, not release readiness. It
+rejects an unrun verdict even when the project accepts the waiver. Do not
+rewrite the verdict to clear it. Use the project's exception process; if a
+required gate cannot be waived, the release stays blocked. A QA waiver does
+not cover required CI or other independent gates.

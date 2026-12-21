@@ -13,3 +13,6 @@
 
 ## Remaining Checks / Owner Waivers
 - `<None, or criterion + target + next action; include owner, approval reference, and scope for any waiver>`
+
+Keep every actual verdict above unchanged. Record the separate QA gate and any
+approval reference in the stage tracker and MR.

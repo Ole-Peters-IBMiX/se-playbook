@@ -21,6 +21,7 @@
 - **Tests:** `<exact command>` -> `<X passed, 0 failed>`
 - **Lint & type-check:** `<exact command>` -> `<exit 0>`
 - **Live runtime / UI check:** `<exact flow exercised + observed outcome>`
+- **QA gate:** `<PASS, BLOCKED with next action, or WAIVER ACCEPTED>` — `<QA receipt and project approval reference if waived>`
 
 ## Agent-Work Disclosure
 `<which parts were authored or pre-reviewed by AI agents vs. humans; if none: "none — human-authored">`
@@ -28,7 +29,7 @@
 ## SE & Security Checklist
 - [ ] Typed branch cut from current live target; diff contains zero unrelated drive-by edits
 - [ ] Failing test committed first (or green-before/green-after proven for refactors)
-- [ ] All positive and negative/abuse ticket ACs pass on the running stack
+- [ ] QA gate is `PASS` on the declared target or `WAIVER ACCEPTED` with the project's approval reference
 - [ ] No secrets, private keys, or internal hostnames/PII in the diff (`skills/secrets-handling`)
 - [ ] Documentation updated alongside behavior changes
 

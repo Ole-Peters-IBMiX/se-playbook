@@ -36,7 +36,7 @@ metadata:
    - Verify authorship: `git log origin/<target>..HEAD --format='%an <%ae>'`.
 5. **Squash-Merge & Clean Up.**
    - Squash-merge with the ticket reference only after independent review,
-     green CI on the merge result, and running-system AC verification.
+     green CI on the merge result, and QA sign-off per `skills/qa-acceptance`.
    - Delete the feature branch and re-verify DoD on the merged commit.
 
 ## Do's & Don'ts
