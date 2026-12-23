@@ -15,6 +15,47 @@ the practices that repeatedly prevented accidents in real work.
   with a bounded file allowlist; otherwise they return structured findings
   that the owner verifies and applies.
 
+## Running a mixed-capability team
+
+Use the existing ticket, not a second tracking system. Before handing off a
+step, name the observation that would settle it. If the lead can obtain that
+observation more cheaply than briefing and checking a helper, do it directly.
+
+- **Split by uncertainty, not file count.** A bounded worker can collect a
+  complete inventory or run a specified check. Give a reviewer a competing
+  explanation to test against the same inputs, not the author's conclusion.
+  The lead owns conflicts, changes to shared contracts and the final decision.
+- **Give each writer exclusive scope.** Disjoint files are not independent
+  if they update the same generated output or shared state. Serialize that
+  step or isolate the outputs and assign one integrator. Include the test
+  and its expected observation in the writer's brief.
+- **Bound each wave.** Set a time or cost limit and stop when the decision
+  has sufficient evidence. A timeout means the outcome is unknown. Inspect
+  partial work and reconcile any side effect before resuming just the missing
+  step. Never repeat an external action merely because a reply was lost.
+- **Calibrate on accepted work.** Compare similar tasks by independently
+  verified first-pass results and correction effort. Record interruptions
+  separately. A completed request is not a correct answer. Attribute results
+  to an actual execution route only when observed; otherwise mark it unknown.
+
+## Resolving conflicting reports
+
+Before asking another reviewer, check that both reports used the same
+revision, input population, observation time and definition of success.
+If those differ, make them comparable first. Then run the smallest check
+that distinguishes the explanations, with a control known to pass.
+
+Example: one reader says a daily import is current; another says it is a day
+behind. Compare the newest **record** with the newest record **accepted by
+the consumer** on the same snapshot. Repeat with a valid record and one
+whose required value is absent. Both reports can be accurate. A successful
+job and a current timestamp alone prove neither usability nor downstream
+completion. If the check cannot run, report the gap, not a majority vote.
+
+A short handoff is enough: `claim | revision + input scope | observation
+and control | what would disprove it | unverified remainder`. Keep sensitive
+inputs inside the authorized boundary, including summaries and review calls.
+
 ## Trust but verify
 - A subagent's or tool's self-report ("uploaded", "file written", "tests
   pass") is a claim, not a fact. Verify by reading the handle back: fetch the
