@@ -57,6 +57,19 @@ whose required value is absent. Both reports can be accurate. A successful
 job and a current timestamp alone prove neither usability nor downstream
 completion. If the check cannot run, report the gap, not a majority vote.
 
+For scheduled work, test the claim at the boundary where it can fail:
+
+- **Ran unattended:** link the scheduler's run record to the exact output
+  consumed downstream. A manual run of the same command is a control, not
+  evidence that the scheduler selected it.
+- **Reported current state:** leave a valid prior result in place and make
+  the next input unreadable in an isolated copy. The reader must distinguish
+  unknown from a verified empty result, not reuse yesterday's success.
+- **Survived restart:** start the next step in a fresh process with only
+  persisted inputs. Replay the same event and compare unique effects and
+  final state, not just exit codes. Check whether a limit applies per run,
+  per event, or over the whole reporting window.
+
 A short handoff is enough: `claim | revision + input scope | observation
 and control | what would disprove it | unverified remainder`. Keep sensitive
 inputs inside the authorized boundary, including summaries and review calls.
