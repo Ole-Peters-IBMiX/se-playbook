@@ -29,6 +29,11 @@ observation more cheaply than briefing and checking a helper, do it directly.
   if they update the same generated output or shared state. Serialize that
   step or isolate the outputs and assign one integrator. Include the test
   and its expected observation in the writer's brief.
+- **Schedule by bottleneck, not worker count.** Several workers may share
+  one compute device, service quota or lock. Put independent critical-path
+  checks on separate resources first. Feed the next ready task to a free
+  resource instead of waiting for the slowest sibling. Increase concurrency
+  on a shared resource only if it reduces time to verified results.
 - **Bound each wave.** Set a time or cost limit and stop when the decision
   has sufficient evidence. A timeout means the outcome is unknown. Inspect
   partial work and reconcile any side effect before resuming just the missing
