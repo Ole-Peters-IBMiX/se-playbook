@@ -40,8 +40,23 @@ observation more cheaply than briefing and checking a helper, do it directly.
   step. Never repeat an external action merely because a reply was lost.
 - **Calibrate on accepted work.** Compare similar tasks by independently
   verified first-pass results and correction effort. Record interruptions
-  separately. A completed request is not a correct answer. Attribute results
-  to an actual execution route only when observed; otherwise mark it unknown.
+  distinct from failed attempts. A completed request is not a correct answer.
+  Attribute results to an actual execution route only when observed; otherwise
+  mark it unknown.
+- **Fit excerpts and runbooks to small-model context windows.** Apparent
+  false positives from 16B-35B local reviewers usually come from clipped lines
+  or helper excerpts that omit the call site ten lines below, not from model
+  incapacity. Pass complete function spans and keep operational runbooks short
+  and narrow (`<=110` chars per line, explicit paths and state criteria).
+- **Test parsers against real multi-epoch append-only logs.** Synthetic
+  two-line fixtures miss legacy schema rows in live history. Fail closed on
+  ambiguous records within the active window, but do not let pre-epoch records
+  outside any timezone overlap permanently poison current-day status reports.
+- **Delegate target-environment changes via pinned bundles.** Instead of
+  letting an expensive lead model run routine integration steps or letting a
+  low-cost target agent improvise edits, hand the target agent immutable Git
+  bundles (pinned base SHA + target SHA + SHA256), non-destructive state
+  rollback commands, and an `exit 0` check, then verify externally read-only.
 
 ## Resolving conflicting reports
 
