@@ -15,6 +15,80 @@ the practices that repeatedly prevented accidents in real work.
   with a bounded file allowlist; otherwise they return structured findings
   that the owner verifies and applies.
 
+## Running a mixed-capability team
+
+Use the existing ticket, not a second tracking system. Before handing off a
+step, name the observation that would settle it. If the lead can obtain that
+observation more cheaply than briefing and checking a helper, do it directly.
+
+- **Split by uncertainty, not file count.** A bounded worker can collect a
+  complete inventory or run a specified check. Give a reviewer a competing
+  explanation to test against the same inputs, not the author's conclusion.
+  The lead owns conflicts, changes to shared contracts and the final decision.
+- **Give each writer exclusive scope.** Disjoint files are not independent
+  if they update the same generated output or shared state. Serialize that
+  step or isolate the outputs and assign one integrator. Include the test
+  and its expected observation in the writer's brief.
+- **Schedule by bottleneck, not worker count.** Several workers may share
+  one compute device, service quota or lock. Put independent critical-path
+  checks on separate resources first. Feed the next ready task to a free
+  resource instead of waiting for the slowest sibling. Increase concurrency
+  on a shared resource only if it reduces time to verified results.
+- **Bound each wave.** Set a time or cost limit and stop when the decision
+  has sufficient evidence. A timeout means the outcome is unknown. Inspect
+  partial work and reconcile any side effect before resuming just the missing
+  step. Never repeat an external action merely because a reply was lost.
+- **Calibrate on accepted work.** Compare similar tasks by independently
+  verified first-pass results and correction effort. Record interruptions
+  distinct from failed attempts. A completed request is not a correct answer.
+  Attribute results to an actual execution route only when observed; otherwise
+  mark it unknown.
+- **Fit excerpts and runbooks to small-model context windows.** Apparent
+  false positives from 16B-35B local reviewers usually come from clipped lines
+  or helper excerpts that omit the call site ten lines below, not from model
+  incapacity. Pass complete function spans and keep operational runbooks short
+  and narrow (`<=110` chars per line, explicit paths and state criteria).
+- **Test parsers against real multi-epoch append-only logs.** Synthetic
+  two-line fixtures miss legacy schema rows in live history. Fail closed on
+  ambiguous records within the active window, but do not let pre-epoch records
+  outside any timezone overlap permanently poison current-day status reports.
+- **Delegate target-environment changes via pinned bundles.** Instead of
+  letting an expensive lead model run routine integration steps or letting a
+  low-cost target agent improvise edits, hand the target agent immutable Git
+  bundles (pinned base SHA + target SHA + SHA256), non-destructive state
+  rollback commands, and an `exit 0` check, then verify externally read-only.
+
+## Resolving conflicting reports
+
+Before asking another reviewer, check that both reports used the same
+revision, input population, observation time and definition of success.
+If those differ, make them comparable first. Then run the smallest check
+that distinguishes the explanations, with a control known to pass.
+
+Example: one reader says a daily import is current; another says it is a day
+behind. Compare the newest **record** with the newest record **accepted by
+the consumer** on the same snapshot. Repeat with a valid record and one
+whose required value is absent. Both reports can be accurate. A successful
+job and a current timestamp alone prove neither usability nor downstream
+completion. If the check cannot run, report the gap, not a majority vote.
+
+For scheduled work, test the claim at the boundary where it can fail:
+
+- **Ran unattended:** link the scheduler's run record to the exact output
+  consumed downstream. A manual run of the same command is a control, not
+  evidence that the scheduler selected it.
+- **Reported current state:** leave a valid prior result in place and make
+  the next input unreadable in an isolated copy. The reader must distinguish
+  unknown from a verified empty result, not reuse yesterday's success.
+- **Survived restart:** start the next step in a fresh process with only
+  persisted inputs. Replay the same event and compare unique effects and
+  final state, not just exit codes. Check whether a limit applies per run,
+  per event, or over the whole reporting window.
+
+A short handoff is enough: `claim | revision + input scope | observation
+and control | what would disprove it | unverified remainder`. Keep sensitive
+inputs inside the authorized boundary, including summaries and review calls.
+
 ## Trust but verify
 - A subagent's or tool's self-report ("uploaded", "file written", "tests
   pass") is a claim, not a fact. Verify by reading the handle back: fetch the
